@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mai & Ziad Memories</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 120, 165, .35), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255, 0, 60, .28), transparent 35%),
+        linear-gradient(135deg, #fff0f6, #ffd5df, #fff7fa);
+      color: #6b1025;
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -50px;
+      animation: fall linear infinite;
+      opacity: .78;
+      filter: drop-shadow(0 8px 10px rgba(180, 0, 60, .25));
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-80px) rotate(0deg); opacity: 0; }
+      10% { opacity: .8; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      padding: 34px 18px;
+    }
+
+    .password-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .password-card {
+      width: min(92vw, 440px);
+      padding: 42px 28px;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, .42);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, .72);
+      box-shadow: 0 25px 80px rgba(180, 0, 60, .22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .password-card::before,
+    .password-card::after {
+      content: "🌹";
+      position: absolute;
+      font-size: 80px;
+      opacity: .18;
+    }
+
+    .password-card::before { top: -20px; left: -12px; transform: rotate(-25deg); }
+    .password-card::after { bottom: -26px; right: -10px; transform: rotate(20deg); }
+
+    .mini-title {
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #b81443;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(56px, 15vw, 92px);
+      color: #c9003f;
+      font-weight: 400;
+      text-shadow: 0 12px 30px rgba(201, 0, 63, .22);
+      line-height: .95;
+      margin-bottom: 18px;
+    }
+
+    .question {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 22px;
+      color: #7c1430;
+    }
+
+    .password-card input {
+      width: 100%;
+      padding: 17px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 0, 63, .25);
+      background: rgba(255, 255, 255, .72);
+      color: #8d1234;
+      font-size: 18px;
+      text-align: center;
+      outline: none;
+      letter-spacing: 3px;
+      box-shadow: inset 0 0 20px rgba(255, 170, 195, .25);
+    }
+
+    .password-card input::placeholder {
+      color: rgba(141, 18, 52, .45);
+      letter-spacing: 1px;
+    }
+
+    .btn {
+      margin-top: 18px;
+      border: 0;
+      cursor: pointer;
+      padding: 15px 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff2d70, #c9003f);
+      color: white;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 16px 40px rgba(201, 0, 63, .34);
+      transition: .3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 50px rgba(201, 0, 63, .45);
+    }
+
+    .error {
+      height: 22px;
+      margin-top: 12px;
+      color: #c9003f;
+      font-size: 13px;
+    }
+
+    .memories {
+      display: none;
+      background:
+        linear-gradient(rgba(255, 222, 232, .88), rgba(255, 244, 247, .92)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 1px, transparent 1px 80px);
+    }
+
+    .section-head {
+      text-align: center;
+      margin: 18px auto 22px;
+      max-width: 720px;
+    }
+
+    .section-head .overline {
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #c9003f;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(58px, 14vw, 98px);
+      font-weight: 400;
+      color: #9e1435;
+      line-height: .9;
+    }
+
+    .section-head p {
+      margin-top: 18px;
+      color: #8a4053;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .wall {
+      max-width: 1080px;
+      min-height: 760px;
+      margin: 20px auto 10px;
+      position: relative;
+    }
+
+    .polaroid {
+      position: absolute;
+      width: clamp(210px, 28vw, 315px);
+      border-radius: 12px;
+      padding: 13px 13px 52px;
+      background: #fff9fb;
+      box-shadow: 0 22px 55px rgba(130, 0, 45, .20);
+      transform: rotate(var(--r));
+      overflow: hidden;
+      transition: .35s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(var(--r)) translateY(-6px) scale(1.02);
+      z-index: 10;
+    }
+
+    .p1 { left: 3%; top: 20px; --r: -7deg; }
+    .p2 { left: 34%; top: 0; --r: 3deg; }
+    .p3 { right: 2%; top: 55px; --r: -3.5deg; }
+    .p4 { left: 13%; top: 375px; --r: 5.5deg; }
+    .p5 { left: 43%; top: 335px; --r: -2deg; }
+    .p6 { right: 7%; top: 405px; --r: 7deg; }
+
+    .tape {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 96px;
+      height: 32px;
+      transform: translateX(-50%) rotate(-2deg);
+      background: rgba(255, 196, 213, .72);
+      backdrop-filter: blur(3px);
+      z-index: 5;
+      border-radius: 3px;
+    }
+
+    .photo {
+      position: relative;
+      width: 100%;
+      height: clamp(245px, 35vw, 330px);
+      border-radius: 9px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffb7ca, #ff477e);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.08) contrast(1.02);
+    }
+
+    .scratch-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.35), transparent 15%),
+        radial-gradient(circle at 80% 40%, rgba(255,255,255,.24), transparent 18%),
+        linear-gradient(135deg, #ff4a82, #cf003f 55%, #8d002c);
+      cursor: grab;
+      user-select: none;
+      transition: opacity .35s ease;
+    }
+
+    .scratch-cover.scratched {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-cover span {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+    }
+
+    .caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #b81443;
+    }
+
+    .center-action {
+      text-align: center;
+      margin: 15px auto 30px;
+    }
+
+    .center-action p {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: #8d1234;
+    }
+
+    .letter-section {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 18px;
+    }
+
+    .letter {
+      width: min(92vw, 680px);
+      min-height: 500px;
+      padding: clamp(34px, 7vw, 68px);
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.70), rgba(255, 218, 230, .88)),
+        linear-gradient(#ffd7e2 1px, transparent 1px);
+      background-size: auto, 100% 34px;
+      box-shadow: 0 35px 90px rgba(160, 0, 50, .26);
+      border: 1px solid rgba(255,255,255,.78);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter::before {
+      content: "❤";
+      position: absolute;
+      right: 24px;
+      top: 18px;
+      font-size: 38px;
+      color: rgba(201, 0, 63, .22);
+    }
+
+    .letter h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(54px, 12vw, 86px);
+      font-weight: 400;
+      color: #c9003f;
+      margin-bottom: 28px;
+      line-height: 1;
+    }
+
+    .typed-text {
+      min-height: 170px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(23px, 5vw, 36px);
+      color: #71172f;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: #c9003f;
+      margin-left: 4px;
+      animation: blink .8s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .signature {
+      margin-top: 55px;
+      text-align: right;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(34px, 8vw, 58px);
+      color: #b81443;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .8s ease;
+    }
+
+    .signature.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      section { padding: 28px 14px; }
+
+      .wall {
+        min-height: 1220px;
+        max-width: 430px;
+        margin-top: 10px;
+      }
+
+      .polaroid {
+        width: min(70vw, 270px);
+        padding: 11px 11px 47px;
+      }
+
+      .photo {
+        height: 275px;
+      }
+
+      .p1 { left: 4%; top: 0; --r: -7deg; }
+      .p2 { right: 1%; left: auto; top: 165px; --r: 5deg; }
+      .p3 { left: 2%; right: auto; top: 355px; --r: -4deg; }
+      .p4 { right: 4%; left: auto; top: 545px; --r: 6deg; }
+      .p5 { left: 6%; top: 740px; --r: -5deg; }
+      .p6 { right: 2%; top: 930px; --r: 7deg; }
+
+      .caption { font-size: 25px; }
+      .center-action { margin-top: 0; }
+    }
+
+    @media (max-width: 390px) {
+      .wall { min-height: 1190px; }
+      .polaroid { width: 74vw; }
+      .photo { height: 250px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="petals" id="petals"></div>
+
+  <section class="password-screen" id="passwordScreen">
+    <div class="password-card">
+      <div class="mini-title">Private Love Memory</div>
+      <h1>Mai & Ziad</h1>
+      <div class="question">When did we first meet?</div>
+      <input id="passwordInput" type="password" placeholder="Enter password" />
+      <button class="btn" onclick="checkPassword()">Unlock Memories</button>
+      <div class="error" id="errorMsg"></div>
+    </div>
+  </section>
+
+  <section class="memories" id="memoriesSection">
+    <div class="section-head">
+      <div class="overline">Our Little World</div>
+      <h2>Memories Wall</h2>
+      <p>Scratch each memory gently to reveal a piece of our story.</p>
+    </div>
+
+    <div class="wall">
+      <div class="polaroid p1"><div class="tape"></div><div class="photo"><img src="photo1.png" alt="Memory 1"><div class="scratch-cover"><span>Scratch to reveal</span></div></div><div class="caption">Our first smile</div></div>
+      <div class="polaroid p2"><div class="tape"></div><div class="photo"><img src="photo2.png" alt="Memory 2"><div class="scratch-cover"><span>Scratch to reveal</span></div></div><div class="caption">Sweet moments</div></div>
+      <div class="polaroid p3"><div class="tape"></div><div class="photo"><img src="photo3.png" alt="Memory 3"><div class="scratch-cover"><span>Scratch to reveal</span></div></div><div class="caption">Little happiness</div></div>
+      <div class="polaroid p4"><div class="tape"></div><div class="photo"><img src="photo4.png" alt="Memory 4"><div class="scratch-cover"><span>Scratch to reveal</span></div></div><div class="caption">Always us</div></div>
+      <div class="polaroid p5"><div class="tape"></div><div class="photo"><img src="photo5.png" alt="Memory 5"><div class="scratch-cover"><span>Scratch to reveal</span></div></div><div class="caption">My favorite person</div></div>
+      <div class="polaroid p6"><div class="tape"></div><div class="photo"><img src="photo6.png" alt="Memory 6"><div class="scratch-cover"><span>Scratch to reveal</span></div></div><div class="caption">Forever special</div></div>
+    </div>
+
+    <div class="center-action">
+      <p>Click here</p>
+      <button class="btn" onclick="openLetter()">Open The Letter</button>
+    </div>
+  </section>
+
+  <section class="letter-section" id="letterSection">
+    <div class="letter">
+      <h3>Dear Ziad,</h3>
+      <div class="typed-text">
+        <span id="typedMessage"></span><span class="cursor" id="cursor"></span>
+      </div>
+      <div class="signature" id="signature">Made by Mai for Ziad</div>
+    </div>
+  </section>
+
+  <script>
+    const correctPassword = "2022";
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value.trim();
+      const error = document.getElementById("errorMsg");
+
+      if (input === correctPassword) {
+        document.getElementById("passwordScreen").style.display = "none";
+        document.getElementById("memoriesSection").style.display = "block";
+        window.scrollTo(0, 0);
+      } else {
+        error.textContent = "Wrong password, try again my love.";
+      }
+    }
+
+    document.getElementById("passwordInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    document.querySelectorAll(".scratch-cover").forEach((cover) => {
+      let progress = 0;
+      let isDown = false;
+
+      const scratch = () => {
+        progress++;
+        cover.style.opacity = Math.max(0, 1 - progress / 18);
+        if (progress >= 18) cover.classList.add("scratched");
+      };
+
+      cover.addEventListener("mousedown", () => isDown = true);
+      cover.addEventListener("mouseup", () => isDown = false);
+      cover.addEventListener("mouseleave", () => isDown = false);
+      cover.addEventListener("mousemove", () => { if (isDown) scratch(); });
+      cover.addEventListener("touchmove", (e) => { e.preventDefault(); scratch(); }, { passive: false });
+      cover.addEventListener("click", scratch);
+    });
+
+    function openLetter() {
+      document.getElementById("letterSection").style.display = "flex";
+      document.getElementById("letterSection").scrollIntoView({ behavior: "smooth" });
+      setTimeout(typeLetter, 700);
+    }
+
+    const message =
+`You are my safe place and my favorite smile.
+Every memory with you feels soft, warm, and special.
+I love you more than words can ever say.`;
+
+    let typingIndex = 0;
+    let alreadyTyped = false;
+
+    function typeLetter() {
+      if (alreadyTyped) return;
+      alreadyTyped = true;
+
+      const target = document.getElementById("typedMessage");
+      const interval = setInterval(() => {
+        target.textContent += message.charAt(typingIndex);
+        typingIndex++;
+
+        if (typingIndex >= message.length) {
+          clearInterval(interval);
+          document.getElementById("cursor").style.display = "none";
+          document.getElementById("signature").classList.add("show");
+        }
+      }, 45);
+    }
+
+    const petalsContainer = document.getElementById("petals");
+    const flowerSymbols = ["🌸", "🌹", "💗", "🌺"];
+
+    for (let i = 0; i < 34; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.textContent = flowerSymbols[Math.floor(Math.random() * flowerSymbols.length)];
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.animationDuration = (7 + Math.random() * 8) + "s";
+      p.style.animationDelay = (Math.random() * 7) + "s";
+      p.style.fontSize = (15 + Math.random() * 18) + "px";
+      petalsContainer.appendChild(p);
+    }
+  </script>
+</body>
+</html>
